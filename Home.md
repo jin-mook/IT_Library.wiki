@@ -25,6 +25,10 @@
 
 |occation|url|Method|Param|Body|Success Response|Error Response|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|책 정렬방법|?sortMethod=1~5|get|기본순, 신작순, ...| - |```{success: true, message: string, books: [{책정보}, {책정보},...], maxPage: number}```|```{success: false, message: string}```|
+|페이지네이션|?sortMethod=1~5&pageNum=페이지번호|get|sortMethod분류 방법과 pageNumb 해당 분류 방법의 페이지 번호| - |```{success: true, message: string, books: [{책정보}, {책정보},...], maxPage: number}```|```{success: false, message: string}```|
+|카테고리별 책 검색|?title=제목|get| - | - |```{success: true, message: string, books: [{책정보}, {책정보},...], maxPage: number}```|```{success: false, message: string}```|
+|찜하기|/like/:bookId|get|찜하고자 하는 책의 id| - |```{success: true, message: string}```|```{success: false, message: string}```|
 
 
 
