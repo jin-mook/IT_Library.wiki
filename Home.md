@@ -12,3 +12,30 @@
 |회원가입|/register|post| - |```{nickname: string, email: string, password: string}```|```{success: true, message: string}```|```{success: false, message: string}```|
 |이메일 인증|아직 정확한 방법을 모르는 상태이기 때문에 추가 예정|
 
+- 메인 페이지 => /api/main
+
+|occation|url|Method|Param|Body|Success Response|Error Response|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|메인페이지|/all|get| - | - |```{success: true, message: string, categories: ['게임', '그래픽',...], rating: [{책정보}, {책정보},...], likeCount: [{책정보}, {책정보},...], newBook: [{책정보}, {책정보},...]```|```{success: false, message: string}```|
+|랭킹, 좋아요, 신작 페이지네이션|/:type?page=페이지정보|get|type에는 rating, likeCount, newBook이 들어가고 page=페이지네이션 넘버가 들어간다| - |```{success: true, message: string, type: string, books: [{책정보}, {책정보},...]```|```{success: false, message: string}```|
+|책 검색|/search?title=제목|get|title에는 검색 단어가 들어간다| - |```{success: true, message: string, books: [{책정보}, {책정보},...], maxPage: number}```|```{success: false, message: string}```|
+|카테고리 클릭|/:categoryId|get|카테고리별 id 값을 param으로 전달해준다| - |```{success: true, message: string, books: [{책정보}, {책정보},...], maxPage: number}```|```{success: false, message: string}```|
+
+- 카테고리별 책 목록 페이지 => /api/category/:categoryId
+
+|occation|url|Method|Param|Body|Success Response|Error Response|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
