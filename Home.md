@@ -48,7 +48,7 @@
 |리뷰 정렬방법|?sortMethod=1~4|get|최신순, 댓글순, ...| - |```{success: true, message: string, reviews: [{리뷰정보}, {리뷰정보},...], maxPage: number}```|```{success: false, message: string}```|
 |리뷰 페이지네이션|?sortMethod=1~4&pageNum=페이지번호|get|sortMethod분류 방법과 pageNumb 해당 분류 방법의 페이지 번호| - |```{success: true, message: string, books: [{라뷰정보}, {리뷰정보},...], maxPage: number}```|```{success: false, message: string}```|
 
-- 도서 리뷰 상세 페이지 => /api/bookReviewInfo
+- 유저 도서 리뷰 상세 페이지 => /api/bookReviewInfo/user
 
 |occation|url|Method|Param|Body|Success Response|Error Response|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -59,6 +59,14 @@
 |리뷰댓글 수정|/:bookReviewId/comment/:reviewCommentId|patch| - |```{commentText: string, secretState: boolean}```|```{success: true, message: string, reviewComment: {부모리뷰: {자식리뷰}}}```|```{success: false, message: string}```|
 |리뷰댓글 삭제|/:bookReviewId/comment/:reviewCommentId|delete| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
 
+- 작성자 도서 리뷰 상세 페이지 => /api/bookReviewInfo/writer
+
+|occation|url|Method|Param|Body|Success Response|Error Response|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|리뷰작성| - |post| - |```{bookImg: 이미지파일, bookTitle: string, bookName: string, bookCategory: string, bookAuthor: string, bookRate: number, bookRecommend: string, reviewText: string}```|```{success: true, message: string, review: {리뷰정보}}```|```{success: false, message: string}```|
+|리뷰수정 요청|/:bookReviewId|get| - | - |```{success: true, message: string, review: {리뷰내용}}```|```{success: false, message: string}```|
+|리뷰수정|/:bookReviewId|patch| - |```{bookImg: 이미지파일, bookTitle: string, bookName: string, bookCategory: string, bookAuthor: string, bookRate: number, bookRecommend: string, reviewText: string}```|```{success: true, message: string, review: {리뷰내용}}```|```{success: false, message: string}```|
+|리뷰삭제|/:bookReviewId|delete| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
 
 
 
