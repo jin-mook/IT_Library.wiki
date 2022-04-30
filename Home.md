@@ -36,9 +36,29 @@
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |책 상세페이지|/:bookId|get|상세보기 책의 id| - |```{success: true, message: string, book: {책 정보}, bookComments: [{댓글정보}, {댓글정보}, ...], maxComment: number}```|```{success: false, message: string}```|
 |댓글 작성|/:bookId/comment|post| - |```{commentTitle: string, commentText: string, bookRating: number}```|```{success: true, message: string, bookComment: {댓글정보}}```|```{success: false, message: string}```|
-|댓글 수정 요청|/:bookId/comment|get| - | - |```{success: true, message: string, bookComment: {댓글정보}```|```{success: false, message: string}```|
-|댓글 수정|/:bookId/comment|patch| - | ```{commentTitle: string, commentText: string, bookRating: number}```|```{success: true, message: string, bookComment: {댓글정보}}```|```{success: false, message: string}```|
-|댓글 삭제|/:bookId/comment|delete| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
+|댓글 수정 요청|/:bookId/comment/:commentId|get| - | - |```{success: true, message: string, bookComment: {댓글정보}```|```{success: false, message: string}```|
+|댓글 수정|/:bookId/comment/:commentId|patch| - | ```{commentTitle: string, commentText: string, bookRating: number}```|```{success: true, message: string, bookComment: {댓글정보}}```|```{success: false, message: string}```|
+|댓글 삭제|/:bookId/comment/:commentId|delete| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
+
+- 도서 리뷰 메인 페이지 => /api/bookReview/main
+
+|occation|url|Method|Param|Body|Success Response|Error Response|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|리뷰 메인페이지|/all|get| - | - |```{success: true, message: string, reviews: [{리뷰정보}, {리뷰정보}...], maxPage: number}```|```{success: false, message: string}```|
+|리뷰 정렬방법|?sortMethod=1~4|get|최신순, 댓글순, ...| - |```{success: true, message: string, reviews: [{리뷰정보}, {리뷰정보},...], maxPage: number}```|```{success: false, message: string}```|
+|리뷰 페이지네이션|?sortMethod=1~4&pageNum=페이지번호|get|sortMethod분류 방법과 pageNumb 해당 분류 방법의 페이지 번호| - |```{success: true, message: string, books: [{라뷰정보}, {리뷰정보},...], maxPage: number}```|```{success: false, message: string}```|
+
+- 도서 리뷰 상세 페이지 => /api/bookReviewInfo
+
+|occation|url|Method|Param|Body|Success Response|Error Response|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|리뷰 상세페이지|/:bookReviewId|get| - | - |```{success: true, message: string, review: {리뷰정보}, reviewComments: [{부모리뷰: {자식리뷰}}, {부모리뷰: {자식리뷰}}...]}```|```{success: false, message: string}```|
+|리뷰추천|/:bookReviewId/recommend|get| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
+|리뷰댓글 작성|/:bookReviewId/comment|post| - |```{commentText: string, secretState: boolean}```|```{success: true, message: string, reviewComment: {부모리뷰: {자식리뷰}}}```|```{success: false, message: string}```|
+|리뷰댓글 수정요청|/:bookReviewId/comment/:reviewCommentId|get| - | - |```{success: true, message: string, reviewComment: {부모리뷰: {자식리뷰}}}```|```{success: false, message: string}```|
+|리뷰댓글 수정|/:bookReviewId/comment/:reviewCommentId|patch| - |```{commentText: string, secretState: boolean}```|```{success: true, message: string, reviewComment: {부모리뷰: {자식리뷰}}}```|```{success: false, message: string}```|
+|리뷰댓글 삭제|/:bookReviewId/comment/:reviewCommentId|delete| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
+
 
 
 
