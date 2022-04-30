@@ -30,6 +30,16 @@
 |카테고리별 책 검색|?title=제목|get| - | - |```{success: true, message: string, books: [{책정보}, {책정보},...], maxPage: number}```|```{success: false, message: string}```|
 |찜하기|/like/:bookId|get|찜하고자 하는 책의 id| - |```{success: true, message: string}```|```{success: false, message: string}```|
 
+- 책정보 상세 페이지 => /api/bookInfo
+
+|occation|url|Method|Param|Body|Success Response|Error Response|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|책 상세페이지|/:bookId|get|상세보기 책의 id| - |```{success: true, message: string, book: {책 정보}, bookComments: [{댓글정보}, {댓글정보}, ...], maxComment: number}```|```{success: false, message: string}```|
+|댓글 작성|/:bookId/comment|post| - |```{commentTitle: string, commentText: string, bookRating: number}```|```{success: true, message: string, bookComment: {댓글정보}}```|```{success: false, message: string}```|
+|댓글 수정 요청|/:bookId/comment|get| - | - |```{success: true, message: string, bookComment: {댓글정보}```|```{success: false, message: string}```|
+|댓글 수정|/:bookId/comment|patch| - | ```{commentTitle: string, commentText: string, bookRating: number}```|```{success: true, message: string, bookComment: {댓글정보}}```|```{success: false, message: string}```|
+|댓글 삭제|/:bookId/comment|delete| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
+
 
 
 
