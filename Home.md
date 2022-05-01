@@ -4,7 +4,7 @@
 ## API 명세서
 - 로그인 => /api/auth
 
-|occation|url|Method|Param|Body|Success Response|Error Response|
+|occasion|url|Method|Param|Body|Success Response|Error Response|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |유저 로그인|/login|post| - | ```{email: string, password: string}``` |Code: 200 </br>```{success: true, message: string}```|```{success: false, message: string}```|
 |유저 로그아웃|/logout|get| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
@@ -14,7 +14,7 @@
 
 - 메인 페이지 => /api/mainPage
 
-|occation|url|Method|Param|Body|Success Response|Error Response|
+|occasion|url|Method|Param|Body|Success Response|Error Response|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |메인페이지|/all|get| - | - |```{success: true, message: string, categories: ['게임', '그래픽',...], rating: [{책정보}, {책정보},...], likeCount: [{책정보}, {책정보},...], newBook: [{책정보}, {책정보},...]```|```{success: false, message: string}```|
 |랭킹, 좋아요, 신작 페이지네이션|/:type?page=페이지정보|get|type에는 rating, likeCount, newBook이 들어가고 page=페이지네이션 넘버가 들어간다| - |```{success: true, message: string, type: string, books: [{책정보}, {책정보},...]```|```{success: false, message: string}```|
@@ -23,7 +23,7 @@
 
 - 카테고리별 책 목록 페이지 => /api/category/:categoryId
 
-|occation|url|Method|Param|Body|Success Response|Error Response|
+|occasion|url|Method|Param|Body|Success Response|Error Response|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |책 정렬방법|?sortMethod=1~5|get|기본순, 신작순, ...| - |```{success: true, message: string, books: [{책정보}, {책정보},...], maxPage: number}```|```{success: false, message: string}```|
 |페이지네이션|?sortMethod=1~5&pageNum=페이지번호|get|sortMethod분류 방법과 pageNumb 해당 분류 방법의 페이지 번호| - |```{success: true, message: string, books: [{책정보}, {책정보},...], maxPage: number}```|```{success: false, message: string}```|
@@ -32,7 +32,7 @@
 
 - 책정보 상세 페이지 => /api/bookInfo
 
-|occation|url|Method|Param|Body|Success Response|Error Response|
+|occasion|url|Method|Param|Body|Success Response|Error Response|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |책 상세페이지|/:bookId|get|상세보기 책의 id| - |```{success: true, message: string, book: {책 정보}, bookComments: [{댓글정보}, {댓글정보}, ...], maxComment: number}```|```{success: false, message: string}```|
 |댓글 작성|/:bookId/comment|post| - |```{commentTitle: string, commentText: string, bookRating: number}```|```{success: true, message: string, bookComment: {댓글정보}}```|```{success: false, message: string}```|
@@ -42,7 +42,7 @@
 
 - 도서 리뷰 메인 페이지 => /api/bookReview/main
 
-|occation|url|Method|Param|Body|Success Response|Error Response|
+|occasion|url|Method|Param|Body|Success Response|Error Response|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |리뷰 메인페이지|/all|get| - | - |```{success: true, message: string, reviews: [{리뷰정보}, {리뷰정보}...], maxPage: number}```|```{success: false, message: string}```|
 |리뷰 정렬방법|?sortMethod=1~4|get|최신순, 댓글순, ...| - |```{success: true, message: string, reviews: [{리뷰정보}, {리뷰정보},...], maxPage: number}```|```{success: false, message: string}```|
@@ -50,7 +50,7 @@
 
 - 유저 도서 리뷰 상세 페이지 => /api/bookReviewInfo/user
 
-|occation|url|Method|Param|Body|Success Response|Error Response|
+|occasion|url|Method|Param|Body|Success Response|Error Response|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |리뷰 상세페이지|/:bookReviewId|get| - | - |```{success: true, message: string, review: {리뷰정보}, reviewComments: [{부모리뷰: {자식리뷰}}, {부모리뷰: {자식리뷰}}...]}```|```{success: false, message: string}```|
 |리뷰추천|/:bookReviewId/recommend|get| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
@@ -61,7 +61,7 @@
 
 - 작성자 도서 리뷰 상세 페이지 => /api/bookReviewInfo/writer
 
-|occation|url|Method|Param|Body|Success Response|Error Response|
+|occasion|url|Method|Param|Body|Success Response|Error Response|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |리뷰작성| - |post| - |```{bookImg: 이미지파일, bookTitle: string, bookName: string, bookCategory: string, bookAuthor: string, bookRate: number, bookRecommend: string, reviewText: string}```|```{success: true, message: string, review: {리뷰정보}}```|```{success: false, message: string}```|
 |리뷰수정 요청|/:bookReviewId|get| - | - |```{success: true, message: string, review: {리뷰내용}}```|```{success: false, message: string}```|
@@ -70,7 +70,7 @@
 
 - 마이 페이지 => /api/myInfo/:userId
 
-|occation|url|Method|Param|Body|Success Response|Error Response|
+|occasion|url|Method|Param|Body|Success Response|Error Response|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |마이페이지 접속| - |get|userId를 통해 요청| - |```{success: true, message: string, chatRooms: [{채팅룸정보}, {채팅룸정보}...], bookLikes: [{찜한책정보}, {찜한책정보}...], bookReviews: [{작성리뷰정보}, {작성리뷰정보}...]}```|```{success: false, message: string}```|
 |채팅룸 나가기|/chatRoom/:chatRoomId|delete| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
@@ -78,7 +78,7 @@
 
 - 실시간 채팅 메인페이지 => /api/liveChat
 
-|occation|url|Method|Param|Body|Success Response|Error Response|
+|occasion|url|Method|Param|Body|Success Response|Error Response|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |메인페이지| - |get| - | - |```{success: true, message: string, chatRooms: [{채팅룸정보}, {채팅룸정보}...], maxPage: number}```|```{success: false, message: string}```|
 |채팅방만들기|/chatRoom|post| - |```{roomTitle: string, roomTopic: string, public: boolean, totalPerson: number}```|```{success: true, message: string, chatRoom: {채팅룸정보}}```|```{success: false, message: string}```|
@@ -88,7 +88,7 @@
 
 - 채팅방(아직 실시간 채팅은 정확하게 어떤식으로 구현할지 모르겠음) => /api/chatRoom/:chatRoomId
 
-|occation|url|Method|Param|Body|Success Response|Error Response|
+|occasion|url|Method|Param|Body|Success Response|Error Response|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |채팅방입장|?password=숫자|get| - | - |```{success: true, message: string, chatTexts: [{채팅기록}, {채팅기록}...]}```|```{success: false, message: string}```|
 |채팅전송|/message/text|post| - |```{text: string}```|```{success: true, message: string}```|```{success: false, message: string}```|
