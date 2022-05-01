@@ -12,7 +12,7 @@
 |회원가입|/register|post| - |```{nickname: string, email: string, password: string}```|```{success: true, message: string}```|```{success: false, message: string}```|
 |이메일 인증|아직 정확한 방법을 모르는 상태이기 때문에 추가 예정|
 
-- 메인 페이지 => /api/main
+- 메인 페이지 => /api/mainPage
 
 |occation|url|Method|Param|Body|Success Response|Error Response|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
