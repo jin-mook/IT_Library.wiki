@@ -76,19 +76,22 @@
 |채팅룸 나가기|/chatRoom/:chatRoomId|delete| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
 |찜하기 취소|/bookLikes/:bookLikeId|delete| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
 
+- 실시간 채팅 메인페이지 => /api/liveChat
 
+|occation|url|Method|Param|Body|Success Response|Error Response|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|메인페이지| - |get| - | - |```{success: true, message: string, chatRooms: [{채팅룸정보}, {채팅룸정보}...], maxPage: number}```|```{success: false, message: string}```|
+|채팅방만들기|/chatRoom|post| - |```{roomTitle: string, roomTopic: string, public: boolean, totalPerson: number}```|```{success: true, message: string, chatRoom: {채팅룸정보}}```|```{success: false, message: string}```|
+|채팅방수정 요청|/chatRoom/:chatRoomId|get| - | - |```{success: true, message: string, chatRoom: {채팅룸정보}}```|```{success: false, message: string}```|
+|채팅방수정|/chatRoom/:chatRoomId|patch| - |```{roomTitle: string, roomTopic: string, public: boolean, totalPerson: number}```|```{success: true, message: string, chatRoom: {채팅룸정보}}```|```{success: false, message: string}```|
+|채팅방삭제|/chatRoom/:chatRoomId|delete| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
 
+- 채팅방(아직 실시간 채팅은 정확하게 어떤식으로 구현할지 모르겠음) => /api/chatRoom/:chatRoomId
 
-
-
-
-
-
-
-
-
-
-
-
-
+|occation|url|Method|Param|Body|Success Response|Error Response|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|채팅방입장|?password=숫자|get| - | - |```{success: true, message: string, chatTexts: [{채팅기록}, {채팅기록}...]}```|```{success: false, message: string}```|
+|채팅전송|/message/text|post| - |```{text: string}```|```{success: true, message: string}```|```{success: false, message: string}```|
+|이미지, gif전송|/message/image|post| - |```{file: 이미지파일}```|```{success: true, message: string}```|```{success: false, message: string}```|
+|채팅삭제|/message/:chatId|delete| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
 
