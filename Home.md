@@ -68,6 +68,17 @@
 |리뷰수정|/:bookReviewId|patch| - |```{bookImg: 이미지파일, bookTitle: string, bookName: string, bookCategory: string, bookAuthor: string, bookRate: number, bookRecommend: string, reviewText: string}```|```{success: true, message: string, review: {리뷰내용}}```|```{success: false, message: string}```|
 |리뷰삭제|/:bookReviewId|delete| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
 
+- 마이 페이지 => /api/myInfo/:userId
+
+|occation|url|Method|Param|Body|Success Response|Error Response|
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|마이페이지 접속| - |get|userId를 통해 요청| - |```{success: true, message: string, chatRooms: [{채팅룸정보}, {채팅룸정보}...], bookLikes: [{찜한책정보}, {찜한책정보}...], bookReviews: [{작성리뷰정보}, {작성리뷰정보}...]}```|```{success: false, message: string}```|
+|채팅룸 나가기|/chatRoom/:chatRoomId|delete| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
+|찜하기 취소|/bookLikes/:bookLikeId|delete| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
+
+
+
+
 
 
 
