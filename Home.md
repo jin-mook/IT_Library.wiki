@@ -18,16 +18,18 @@
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 |메인페이지|/all|get| - | - |```{success: true, message: string, categories: [{id: 1, category: '게임'}, ...], rating: [{책정보}, {책정보},...], likeCount: [{책정보}, {책정보},...], newBook: [{책정보}, {책정보},...]```|```{success: false, message: string}```|
 |책 검색|/search?title=제목&view=한페이지 책 갯수&page=페이지번호|get|title에는 검색 단어가 들어간다, view에는 20개씩 보여줄지 10개씩 보여줄 지가 들어간다.| - |```{success: true, message: string, books: [{책정보}, {책정보},...], maxPage: number}```|```{success: false, message: string}```|
-|카테고리 클릭|/:categoryId|get|카테고리별 id 값을 param으로 전달해준다| - |```{success: true, message: string, books: [{책정보}, {책정보},...], maxPage: number}```|```{success: false, message: string}```|
+
+|찜하기|/like/:bookId|get|찜하고자 하는 책의 id| - |```{success: true, message: string}```|```{success: false, message: string}```|
 
 - 카테고리별 책 목록 페이지 => /api/category/:categoryId
 
 |occasion|url|Method|Param|Body|Success Response|Error Response|
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|카테고리 클릭| - |get|카테고리별 id 값을 param으로 전달해준다| - |```{success: true, message: string, books: [{책정보}, {책정보},...], maxPage: number}```|```{success: false, message: string}```|
 |책 정렬방법|?sortMethod=1~5|get|기본순, 신작순, ...| - |```{success: true, message: string, books: [{책정보}, {책정보},...], maxPage: number}```|```{success: false, message: string}```|
 |페이지네이션|?sortMethod=1~5&pageNum=페이지번호&view=한페이지 책 개수|get|sortMethod분류 방법과 pageNumb 해당 분류 방법의 페이지 번호| - |```{success: true, message: string, books: [{책정보}, {책정보},...], maxPage: number}```|```{success: false, message: string}```|
 |카테고리별 책 검색|?title=제목|get| - | - |```{success: true, message: string, books: [{책정보}, {책정보},...], maxPage: number}```|```{success: false, message: string}```|
-|찜하기|/like/:bookId|get|찜하고자 하는 책의 id| - |```{success: true, message: string}```|```{success: false, message: string}```|
+
 
 - 책정보 상세 페이지 => /api/bookInfo
 
