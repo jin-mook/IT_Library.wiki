@@ -9,8 +9,8 @@
 |유저 로그인|/login|post| - | ```{email: string, password: string}``` |Code: 200 </br>```{success: true, message: string}```|```{success: false, message: string}```|
 |유저 로그아웃|/logout|get| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
 |닉네임 중복 확인|/check?nickname=닉네임|get|작성한 닉네임| - |```{success: true, message: string}```|```{success: false, message: string}```|
+|이메일 인증|/check?email=이메일|get|작성한 이메일| - |```{success: true, message: string, code: 인증코드}```|```{success: false, message: string}```|
 |회원가입|/register|post| - |```{nickname: string, email: string, password: string}```|```{success: true, message: string}```|```{success: false, message: string}```|
-|이메일 인증|아직 정확한 방법을 모르는 상태이기 때문에 추가 예정|
 
 - 메인 페이지 => /api/mainPage
 
