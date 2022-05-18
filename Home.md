@@ -10,7 +10,7 @@
 |유저 로그아웃|/logout|get| - | - |```{success: true, message: string}```|```{success: false, message: string}```|
 |닉네임 중복 확인|/check?nickname=닉네임|get|작성한 닉네임| - |```{success: true, message: string}```|```{success: false, message: string}```|
 |이메일 인증|/check?email=이메일|get|작성한 이메일| - |```{success: true, message: string, code: 인증코드}```|```{success: false, message: string}```|
-|회원가입|/register|post| - |```{nickname: string, email: string, password: string}```|```{success: true, message: string}```|```{success: false, message: string}```|
+|회원가입|/register|post| - |```{nickname: string, email: string, password: string}```|```{success: true, message: string, userInfo: {id: number, nickname: string}}```|```{success: false, message: string}```|
 
 - 메인 페이지 => /api/mainPage
 
